@@ -16,6 +16,12 @@ For local previews, use `?site=utuh`, `?site=patch`, or another site key.
 
 Canonical URLs use the incoming request origin. The same build can move to future standalone domains such as `utuh.id` without publishing `articial.app` in page metadata.
 
+## How the platform is organized
+
+The repository provides a shared foundation for separate product and brand websites, so the same build/deployment system can support distinct identities without combining the brands into a single public site. The TypeScript source is in `src/`, build and verification tooling in `scripts/`, and routing configuration in `wrangler.jsonc`.
+
+The hostname selects the site at request time; local preview keys let contributors inspect another site without changing DNS.
+
 ## Development
 
 ```bash
