@@ -22,6 +22,43 @@ The repository provides a shared foundation for separate product and brand websi
 
 The hostname selects the site at request time; local preview keys let contributors inspect another site without changing DNS.
 
+## Design showcase
+
+| Website | Purpose |
+| --- | --- |
+| Articial | Independent technology and product practice |
+| UTUH | Operational software brand for fragmented work |
+| PATCH | Custom systems for workflow gaps |
+| INTAKE | Structured order intake from unstructured inputs |
+| NETT | Commerce profitability intelligence |
+| PROOF | Transaction evidence and audit preparation |
+| RELAY | Data normalization and exchange |
+| ROVE | Rental asset lifecycle |
+| SPAN | Project budget and progress control |
+
+![Original PATCH website hero visual](dist/assets/patch-hero.webp)
+
+*Original PATCH hero asset from the committed website build, shown as a design sample. Not a product screenshot or evidence of a deployed application.*
+
+## Request-to-page architecture
+
+```mermaid
+flowchart LR
+    A["Brand hostname"] --> B["Cloudflare Worker"]
+    B --> C["Static assets"]
+    B --> D["Hostname-based metadata and canonical URL"]
+    C --> E["Shared HTML, CSS and JavaScript"]
+    D --> E
+    E --> F["Selected standalone brand site"]
+    G["Local preview query"] --> E
+```
+
+The Worker selects metadata for HTML responses; the shared client build selects a site using its hostname or a local preview query. Product copy and identity can differ while the deployment foundation stays shared.
+
+## Explore without deploying
+
+After starting `npm run dev`, open the loopback URL printed by Wrangler. Add `?site=articial`, `?site=utuh`, and `?site=patch` in turn. Compare the distinct landing pages, navigation and responsive layouts. The website is a presentation layer; these pages describe product concepts, not proof that the corresponding operational products are live.
+
 ## Development
 
 ```bash
